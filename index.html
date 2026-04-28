@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pertamina — Operations Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <!-- Leaflet for real map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ─── SIDEBAR ─── -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <div class="logo-flame">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M8 2C8 2 10.5 5 10.5 7.5C10.5 9.5 9 11 8 11C7 11 5.5 9.5 5.5 7.5C5.5 5.5 6.5 4 6.5 4C6.5 4 5 6 5 8C5 10.2 6.3 12 8 12C9.7 12 11 10.2 11 8C11 5.5 8 2 8 2Z" fill="white"/>
+            <path d="M8 11C8 11 9.5 9.8 9.5 8.5C9.5 7.5 8.8 7 8 7C7.2 7 6.5 7.5 6.5 8.5C6.5 9.5 8 11 8 11Z" fill="rgba(255,255,255,0.6)"/>
+          </svg>
+        </div>
+        <span class="logo-name">Pertamina</span>
+      </div>
+      <div class="logo-division">Operations Center</div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <svg class="nav-icon" viewBox="0 0 18 18" fill="currentColor">
+          <rect x="1" y="1" width="7" height="7" rx="1.5"/>
+          <rect x="10" y="1" width="7" height="7" rx="1.5"/>
+          <rect x="1" y="10" width="7" height="7" rx="1.5"/>
+          <rect x="10" y="10" width="7" height="7" rx="1.5"/>
+        </svg>
+        Dashboard
+      </a>
+
+      <a href="#" class="nav-item" data-page="stock">
+        <svg class="nav-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M1 5l8-4 8 4-8 4-8-4zM1 5v8l8 4M17 5v8l-8 4M9 9v8"/>
+        </svg>
+        Stock Opname
+        <span class="nav-badge">3</span>
+      </a>
+
+      <a href="#" class="nav-item" data-page="branch">
+        <svg class="nav-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="1" y="6" width="5" height="11" rx="1"/>
+          <rect x="7" y="1" width="5" height="16" rx="1"/>
+          <rect x="13" y="4" width="5" height="13" rx="1"/>
+        </svg>
+        Branch Control
+      </a>
+
+      <a href="#" class="nav-item" data-page="distribution">
+        <svg class="nav-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="7" r="3"/>
+          <path d="M9 1C6.24 1 4 3.24 4 6c0 4.5 5 10 5 10s5-5.5 5-10c0-2.76-2.24-5-5-5z"/>
+        </svg>
+        Distribution
+      </a>
+
+      <div class="nav-section-label">Management</div>
+
+      <a href="#" class="nav-item" data-page="reports">
+        <svg class="nav-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 15L7 9l3 4 3-6 4 8"/>
+          <path d="M1 17h16"/>
+        </svg>
+        Reports
+      </a>
+
+      <a href="#" class="nav-item" data-page="settings">
+        <svg class="nav-icon" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="9" r="7"/><circle cx="9" cy="9" r="2.5"/>
+          <path d="M9 2v2.5M9 13.5V16M2 9h2.5M13.5 9H16"/>
+        </svg>
+        Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="system-status">
+        <div class="status-dot-wrap"><div class="status-dot"></div></div>
+        <span class="status-label">All systems operational</span>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar">AR</div>
+        <div class="user-info">
+          <div class="user-name">Ahmad Rizki</div>
+          <div class="user-role">Regional Manager</div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" style="color:var(--text-3); flex-shrink:0;">
+          <path d="M5.5 3.5L8.5 7L5.5 10.5"/>
+        </svg>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ─── MAIN WRAPPER ─── -->
+  <div class="main-wrapper">
+
+    <!-- ─── TOPBAR ─── -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="topbar-title">Operations Overview</h1>
+        <div class="topbar-breadcrumb">Pertamina / <span>Dashboard</span></div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-datetime">
+          <div class="topbar-time" id="live-time">--:--:--</div>
+          <div class="topbar-date" id="live-date">Loading...</div>
+        </div>
+        <div class="topbar-divider"></div>
+        <button class="notif-btn" title="Notifications">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 1.5C6.51 1.5 4.5 3.51 4.5 6v4.5L3 12h12l-1.5-1.5V6c0-2.49-2.01-4.5-4.5-4.5z"/>
+            <path d="M7.5 12c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5"/>
+          </svg>
+          <span class="notif-badge">3</span>
+        </button>
+        <button class="btn-ghost">Export Data</button>
+        <button class="btn-primary">Generate Report</button>
+      </div>
+    </header>
+
+    <!-- ─── CONTENT ROUTER ─── -->
+    <main class="content" id="content">
+
+      <!-- ══════════════════════════════════════════
+           PAGE: DASHBOARD
+      ══════════════════════════════════════════ -->
+      <section class="page active" id="page-dashboard" style="display:flex;">
+        <div class="page-scroll">
+
+          <!-- KPI Cards -->
+          <div class="kpi-grid">
+            <div class="kpi-card accent-glow" data-delay="0">
+              <div class="kpi-top">
+                <div class="kpi-meta">
+                  <div class="kpi-label">Total Stock</div>
+                  <div class="kpi-value" data-target="847250" data-suffix=" kL">0</div>
+                </div>
+                <div class="kpi-icon red">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor"><path d="M9 1L11.5 6.5H17L12.5 10L14 16L9 13L4 16L5.5 10L1 6.5H6.5L9 1Z"/></svg>
+                </div>
+              </div>
+              <div class="kpi-bottom">
+                <div class="kpi-change positive">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M6 2L10 7H8V10H4V7H2L6 2Z"/></svg>
+                  12.5% <span class="kpi-change-sub">vs bulan lalu</span>
+                </div>
+                <svg class="sparkline" viewBox="0 0 84 32" preserveAspectRatio="none">
+                  <polygon class="sparkline-area" points="0,24 14,20 28,24 42,16 56,12 70,8 84,4 84,32 0,32" fill="#E5192B"/>
+                  <polyline class="sparkline-line" points="0,24 14,20 28,24 42,16 56,12 70,8 84,4" stroke="#E5192B"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-card" data-delay="80">
+              <div class="kpi-top">
+                <div class="kpi-meta">
+                  <div class="kpi-label">Active Shipments</div>
+                  <div class="kpi-value" data-target="143" data-suffix="">0</div>
+                </div>
+                <div class="kpi-icon blue">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="5" width="12" height="10" rx="1"/><path d="M13 8h2.5L17 11v4h-4"/><circle cx="5" cy="15.5" r="1.5"/><circle cx="13" cy="15.5" r="1.5"/></svg>
+                </div>
+              </div>
+              <div class="kpi-bottom">
+                <div class="kpi-change positive">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M6 2L10 7H8V10H4V7H2L6 2Z"/></svg>
+                  8.2% <span class="kpi-change-sub">vs minggu lalu</span>
+                </div>
+                <svg class="sparkline" viewBox="0 0 84 32" preserveAspectRatio="none">
+                  <polygon class="sparkline-area" points="0,18 14,24 28,12 42,18 56,8 70,14 84,4 84,32 0,32" fill="#4DAAFF"/>
+                  <polyline class="sparkline-line" points="0,18 14,24 28,12 42,18 56,8 70,14 84,4" stroke="#4DAAFF"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-card" data-delay="160">
+              <div class="kpi-top">
+                <div class="kpi-meta">
+                  <div class="kpi-label">Delayed Deliveries</div>
+                  <div class="kpi-value" data-target="12" data-suffix="">0</div>
+                </div>
+                <div class="kpi-icon amber">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1L17 15H1L9 1Z"/><path d="M9 7v4M9 13h.01"/></svg>
+                </div>
+              </div>
+              <div class="kpi-bottom">
+                <div class="kpi-change negative">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M6 10L2 5H4V2H8V5H10L6 10Z"/></svg>
+                  3 dari kemarin
+                </div>
+                <svg class="sparkline" viewBox="0 0 84 32" preserveAspectRatio="none">
+                  <polygon class="sparkline-area" points="0,6 14,8 28,6 42,10 56,14 70,16 84,22 84,32 0,32" fill="#F5A623"/>
+                  <polyline class="sparkline-line" points="0,6 14,8 28,6 42,10 56,14 70,16 84,22" stroke="#F5A623"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-card" data-delay="240">
+              <div class="kpi-top">
+                <div class="kpi-meta">
+                  <div class="kpi-label">Branch Performance</div>
+                  <div class="kpi-value" data-target="94.7" data-suffix="%" data-decimals="1">0</div>
+                </div>
+                <div class="kpi-icon green">
+                  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9A7 7 0 1 1 9 2"/><path d="M12 2l4 4-6 6-3-3"/></svg>
+                </div>
+              </div>
+              <div class="kpi-bottom">
+                <div class="kpi-change positive">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M6 2L10 7H8V10H4V7H2L6 2Z"/></svg>
+                  2.1% <span class="kpi-change-sub">vs bulan lalu</span>
+                </div>
+                <div class="donut-wrap">
+                  <svg class="donut-svg" viewBox="0 0 52 52">
+                    <circle class="donut-track" cx="26" cy="26" r="21"/>
+                    <circle class="donut-fill" cx="26" cy="26" r="21" stroke-dasharray="0 131.95" data-full="131.95" data-pct="94.7"/>
+                  </svg>
+                  <div class="donut-label">94.7</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Trend Chart -->
+          <div class="chart-card" data-delay="100">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Distribusi Bahan Bakar — 30 Hari</h2>
+                <p class="card-subtitle">Volume harian per jenis BBM (ribu kL)</p>
+              </div>
+              <div class="chart-legend">
+                <div class="legend-item"><div class="legend-line" style="background:#10D9A0;"></div>Pertalite</div>
+                <div class="legend-item"><div class="legend-line" style="background:#4DAAFF;"></div>Pertamax</div>
+                <div class="legend-item"><div class="legend-line" style="background:#F5A623;"></div>Solar</div>
+              </div>
+            </div>
+            <div id="trend-chart-container"></div>
+          </div>
+
+          <!-- Map + Alerts -->
+          <div class="mid-grid">
+            <div class="map-card" data-delay="0">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Distribution Tracking</h2>
+                  <p class="card-subtitle">Monitoring jaringan SPBU seluruh Indonesia</p>
+                </div>
+                <div class="live-badge"><div class="live-dot"></div>Live</div>
+              </div>
+              <div class="map-container" style="height:310px; border-radius:var(--r-md); overflow:hidden;">
+                <div id="dashboard-map" style="width:100%; height:100%;"></div>
+              </div>
+              <div class="map-legend">
+                <div class="map-legend-item"><div class="map-legend-dot" style="background:var(--green);"></div>Tepat Waktu (128)</div>
+                <div class="map-legend-item"><div class="map-legend-dot" style="background:var(--amber);"></div>Terlambat (12)</div>
+                <div class="map-legend-item"><div class="map-legend-dot" style="background:var(--red-alert);"></div>Kritis (3)</div>
+              </div>
+            </div>
+
+            <div class="alerts-card" data-delay="80">
+              <div class="alerts-header">
+                <h2 class="card-title">Critical Alerts</h2>
+                <button class="btn-sm-ghost">Lihat Semua</button>
+              </div>
+              <div class="alerts-list">
+                <div class="alert-item critical"><div class="alert-body"><div class="alert-top"><div class="alert-title">Stok Rendah</div><svg class="alert-type-icon" viewBox="0 0 16 16" fill="none" stroke="var(--red-alert)" stroke-width="1.5" stroke-linecap="round"><path d="M8 2L15 13H1L8 2Z"/><path d="M8 6v4M8 12h.01"/></svg></div><div class="alert-desc">Cabang Jakarta Pusat di bawah ambang batas minimum stok</div><div class="alert-time">5 menit lalu</div></div></div>
+                <div class="alert-item warning"><div class="alert-body"><div class="alert-top"><div class="alert-title">Pengiriman Terlambat</div><svg class="alert-type-icon" viewBox="0 0 16 16" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v4l2.5 2"/></svg></div><div class="alert-desc">Shipment #SHP-2847 terlambat 2 jam dari jadwal</div><div class="alert-time">23 menit lalu</div></div></div>
+                <div class="alert-item critical"><div class="alert-body"><div class="alert-top"><div class="alert-title">Selisih Stok</div><svg class="alert-type-icon" viewBox="0 0 16 16" fill="none" stroke="var(--red-alert)" stroke-width="1.5" stroke-linecap="round"><path d="M8 2L15 13H1L8 2Z"/><path d="M8 6v4M8 12h.01"/></svg></div><div class="alert-desc">Ketidaksesuaian stok terdeteksi di gudang Surabaya</div><div class="alert-time">1 jam lalu</div></div></div>
+                <div class="alert-item info"><div class="alert-body"><div class="alert-top"><div class="alert-title">Pemeliharaan Terjadwal</div><svg class="alert-type-icon" viewBox="0 0 16 16" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><path d="M8 5v3.5h3"/></svg></div><div class="alert-desc">Pembaruan sistem direncanakan malam ini pukul 23:00 WIB</div><div class="alert-time">2 jam lalu</div></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Branch Table -->
+          <div class="table-card" data-delay="80">
+            <div class="table-header">
+              <div>
+                <h2 class="card-title">Branch Performance</h2>
+                <p class="card-subtitle" style="margin-top:3px;">Performa cabang real-time — April 2026</p>
+              </div>
+              <div class="table-actions">
+                <button class="btn-sm-ghost">Filter Wilayah</button>
+                <button class="btn-sm-ghost">Urutkan</button>
+              </div>
+            </div>
+            <table class="branch-table">
+              <thead><tr><th>Nama Cabang <span class="sort-icon">↕</span></th><th>Wilayah</th><th>Stok Saat Ini <span class="sort-icon">↕</span></th><th>Tingkat Stok <span class="sort-icon">↕</span></th><th>Pengiriman Aktif</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td><div class="branch-name">Jakarta Pusat</div><div class="branch-region">DKI Jakarta</div></td><td style="color:var(--text-3);font-size:12.5px;">DKI Jakarta</td><td><span class="stock-vol">45,820 kL</span></td><td><div class="stock-bar-wrap"><div class="stock-bar"><div class="stock-bar-fill low" data-width="35"></div></div><span class="stock-pct low">35%</span></div></td><td><span class="deliveries-count">8</span></td><td><span class="badge issue">Stok Rendah</span></td></tr>
+                <tr><td><div class="branch-name">Surabaya Timur</div><div class="branch-region">Jawa Timur</div></td><td style="color:var(--text-3);font-size:12.5px;">Jawa Timur</td><td><span class="stock-vol">128,450 kL</span></td><td><div class="stock-bar-wrap"><div class="stock-bar"><div class="stock-bar-fill high" data-width="89"></div></div><span class="stock-pct high">89%</span></div></td><td><span class="deliveries-count">15</span></td><td><span class="badge active">Aktif</span></td></tr>
+                <tr><td><div class="branch-name">Bandung Selatan</div><div class="branch-region">Jawa Barat</div></td><td style="color:var(--text-3);font-size:12.5px;">Jawa Barat</td><td><span class="stock-vol">95,270 kL</span></td><td><div class="stock-bar-wrap"><div class="stock-bar"><div class="stock-bar-fill medium" data-width="72"></div></div><span class="stock-pct medium">72%</span></div></td><td><span class="deliveries-count">12</span></td><td><span class="badge active">Aktif</span></td></tr>
+                <tr><td><div class="branch-name">Medan Utara</div><div class="branch-region">Sumatera Utara</div></td><td style="color:var(--text-3);font-size:12.5px;">Sumatera Utara</td><td><span class="stock-vol">78,940 kL</span></td><td><div class="stock-bar-wrap"><div class="stock-bar"><div class="stock-bar-fill medium" data-width="65"></div></div><span class="stock-pct medium">65%</span></div></td><td><span class="deliveries-count">9</span></td><td><span class="badge delayed">Terlambat</span></td></tr>
+                <tr><td><div class="branch-name">Makassar</div><div class="branch-region">Sulawesi Selatan</div></td><td style="color:var(--text-3);font-size:12.5px;">Sulawesi Selatan</td><td><span class="stock-vol">112,680 kL</span></td><td><div class="stock-bar-wrap"><div class="stock-bar"><div class="stock-bar-fill high" data-width="85"></div></div><span class="stock-pct high">85%</span></div></td><td><span class="deliveries-count">11</span></td><td><span class="badge active">Aktif</span></td></tr>
+                <tr><td><div class="branch-name">Denpasar</div><div class="branch-region">Bali</div></td><td style="color:var(--text-3);font-size:12.5px;">Bali</td><td><span class="stock-vol">67,320 kL</span></td><td><div class="stock-bar-wrap"><div class="stock-bar"><div class="stock-bar-fill medium" data-width="58"></div></div><span class="stock-pct medium">58%</span></div></td><td><span class="deliveries-count">7</span></td><td><span class="badge active">Aktif</span></td></tr>
+                <tr><td><div class="branch-name">Balikpapan</div><div class="branch-region">Kalimantan Timur</div></td><td style="color:var(--text-3);font-size:12.5px;">Kalimantan Timur</td><td><span class="stock-vol">88,150 kL</span></td><td><div class="stock-bar-wrap"><div class="stock-bar"><div class="stock-bar-fill medium" data-width="61"></div></div><span class="stock-pct medium">61%</span></div></td><td><span class="deliveries-count">10</span></td><td><span class="badge delayed">Terlambat</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div><!-- /page-scroll -->
+      </section>
+
+
+      <!-- ══════════════════════════════════════════
+           PAGE: STOCK OPNAME
+      ══════════════════════════════════════════ -->
+      <section class="page" id="page-stock">
+        <div class="page-scroll">
+
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Stock Opname</h2>
+              <p class="page-sub">Manajemen persediaan bahan bakar — Update terakhir: 28 Apr 2026, 12:45 WIB</p>
+            </div>
+            <div class="page-actions">
+              <div class="input-with-icon">
+                <svg class="input-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6" cy="6" r="4.5"/><path d="M9.5 9.5L12 12"/></svg>
+                <input class="input-field" type="text" placeholder="Cari produk atau cabang..." id="stock-search">
+              </div>
+              <select class="select-field">
+                <option>Semua Produk</option>
+                <option>Pertalite</option>
+                <option>Pertamax</option>
+                <option>Solar</option>
+                <option>LPG 3 Kg</option>
+              </select>
+              <button class="btn-primary">+ Catat Transaksi</button>
+            </div>
+          </div>
+
+          <!-- Summary Cards -->
+          <div class="stock-summary-grid">
+            <div class="summary-card">
+              <div class="summary-card-body">
+                <div class="summary-card-label">Total SKU Aktif</div>
+                <div class="summary-card-value">6</div>
+                <div class="summary-card-sub">Jenis produk tercatat</div>
+              </div>
+              <div class="summary-card-icon" style="background:var(--blue-dim); color:var(--blue);">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 5l8-4 8 4-8 4-8-4zM1 5v8l8 4M17 5v8l-8 4M9 9v8"/></svg>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-card-body">
+                <div class="summary-card-label">Stok Masuk Hari Ini</div>
+                <div class="summary-card-value" style="color:var(--green);">+66,800</div>
+                <div class="summary-card-sub">kL dari 5 transaksi</div>
+              </div>
+              <div class="summary-card-icon" style="background:var(--green-dim); color:var(--green);">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v12M3 10l6 6 6-6"/></svg>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-card-body">
+                <div class="summary-card-label">Stok Keluar Hari Ini</div>
+                <div class="summary-card-value" style="color:var(--red-alert);">-55,200</div>
+                <div class="summary-card-sub">kL dari 5 transaksi</div>
+              </div>
+              <div class="summary-card-icon" style="background:var(--red-dim); color:var(--red-alert);">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 16V4M3 8l6-6 6 6"/></svg>
+              </div>
+            </div>
+            <div class="summary-card">
+              <div class="summary-card-body">
+                <div class="summary-card-label">Selisih Bersih</div>
+                <div class="summary-card-value" style="color:var(--amber);">+11,600</div>
+                <div class="summary-card-sub">kL netto hari ini</div>
+              </div>
+              <div class="summary-card-icon" style="background:var(--amber-dim); color:var(--amber);">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M9 3l6 6-6 6"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <!-- Fuel Inventory Bars -->
+            <div class="section-card">
+              <div class="section-header">
+                <div><h3 class="card-title">Stok per Produk</h3><p class="card-subtitle">Kapasitas gudang nasional</p></div>
+              </div>
+              <div class="fuel-bar-list" id="fuel-bar-list">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+
+            <!-- Low Stock Alerts -->
+            <div class="section-card">
+              <div class="section-header">
+                <div><h3 class="card-title">Peringatan Stok Rendah</h3><p class="card-subtitle">Cabang yang membutuhkan restok segera</p></div>
+                <span class="badge issue">3 Kritis</span>
+              </div>
+              <div class="low-stock-list">
+                <div class="low-stock-item critical">
+                  <div class="low-stock-icon" style="background:var(--red-dim);">⛽</div>
+                  <div class="low-stock-info">
+                    <div class="low-stock-name">Jakarta Pusat</div>
+                    <div class="low-stock-loc">Pertalite · DKI Jakarta</div>
+                  </div>
+                  <div class="low-stock-pct" style="color:var(--red-alert);">35%</div>
+                </div>
+                <div class="low-stock-item critical">
+                  <div class="low-stock-icon" style="background:var(--red-dim);">🔥</div>
+                  <div class="low-stock-info">
+                    <div class="low-stock-name">Jayapura</div>
+                    <div class="low-stock-loc">Solar · Papua</div>
+                  </div>
+                  <div class="low-stock-pct" style="color:var(--red-alert);">28%</div>
+                </div>
+                <div class="low-stock-item warning">
+                  <div class="low-stock-icon" style="background:var(--amber-dim);">⛽</div>
+                  <div class="low-stock-info">
+                    <div class="low-stock-name">Manado</div>
+                    <div class="low-stock-loc">Pertamax · Sulawesi Utara</div>
+                  </div>
+                  <div class="low-stock-pct" style="color:var(--amber);">44%</div>
+                </div>
+                <div class="low-stock-item warning">
+                  <div class="low-stock-icon" style="background:var(--amber-dim);">💧</div>
+                  <div class="low-stock-info">
+                    <div class="low-stock-name">Kupang</div>
+                    <div class="low-stock-loc">Pertalite · NTT</div>
+                  </div>
+                  <div class="low-stock-pct" style="color:var(--amber);">47%</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transaction Table -->
+          <div class="section-card">
+            <div class="section-header">
+              <div><h3 class="card-title">Riwayat Transaksi Hari Ini</h3><p class="card-subtitle">28 April 2026</p></div>
+              <button class="btn-sm-ghost">Export CSV</button>
+            </div>
+            <table class="tx-table" id="tx-table">
+              <thead>
+                <tr>
+                  <th>Waktu</th><th>Kode SKU</th><th>Produk</th><th>Cabang</th>
+                  <th>Tipe</th><th>Volume</th><th>Operator</th>
+                </tr>
+              </thead>
+              <tbody id="tx-tbody"><!-- Injected by JS --></tbody>
+            </table>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ══════════════════════════════════════════
+           PAGE: BRANCH CONTROL
+      ══════════════════════════════════════════ -->
+      <section class="page" id="page-branch">
+        <div class="page-scroll">
+
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Branch Control</h2>
+              <p class="page-sub">Monitoring dan kontrol performa cabang seluruh Indonesia</p>
+            </div>
+            <div class="page-actions">
+              <select class="select-field">
+                <option>Semua Wilayah</option>
+                <option>Jawa</option>
+                <option>Sumatera</option>
+                <option>Kalimantan</option>
+                <option>Sulawesi</option>
+                <option>Papua & Timur</option>
+              </select>
+              <button class="btn-primary">+ Tambah Cabang</button>
+            </div>
+          </div>
+
+          <!-- Branch Summary KPIs -->
+          <div class="four-col">
+            <div class="summary-card"><div class="summary-card-body"><div class="summary-card-label">Total Cabang</div><div class="summary-card-value">18</div><div class="summary-card-sub">Aktif di 15 provinsi</div></div><div class="summary-card-icon" style="background:var(--blue-dim);color:var(--blue);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="1" y="1" width="7" height="7" rx="1"/><rect x="10" y="1" width="7" height="7" rx="1"/><rect x="1" y="10" width="7" height="7" rx="1"/><rect x="10" y="10" width="7" height="7" rx="1"/></svg></div></div>
+            <div class="summary-card"><div class="summary-card-body"><div class="summary-card-label">Performa Rata-rata</div><div class="summary-card-value" style="color:var(--green);">94.7%</div><div class="summary-card-sub">↑ 2.1% vs bulan lalu</div></div><div class="summary-card-icon" style="background:var(--green-dim);color:var(--green);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15L7 9l3 4 3-6 4 8"/></svg></div></div>
+            <div class="summary-card"><div class="summary-card-body"><div class="summary-card-label">Cabang Terlambat</div><div class="summary-card-value" style="color:var(--amber);">3</div><div class="summary-card-sub">Perlu tindakan segera</div></div><div class="summary-card-icon" style="background:var(--amber-dim);color:var(--amber);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1L17 15H1L9 1Z"/><path d="M9 7v4M9 13h.01"/></svg></div></div>
+            <div class="summary-card"><div class="summary-card-body"><div class="summary-card-label">Stok Kritis</div><div class="summary-card-value" style="color:var(--red-alert);">2</div><div class="summary-card-sub">Di bawah 40% kapasitas</div></div><div class="summary-card-icon" style="background:var(--red-dim);color:var(--red-alert);"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 1L17 15H1L9 1Z"/><path d="M9 7v4M9 13h.01"/></svg></div></div>
+          </div>
+
+          <!-- Branch Cards -->
+          <div class="branch-cards-grid" id="branch-cards-grid">
+            <!-- Injected by JS -->
+          </div>
+
+          <!-- Performance Comparison -->
+          <div class="section-card">
+            <div class="section-header">
+              <div><h3 class="card-title">Perbandingan Performa Cabang</h3><p class="card-subtitle">Skor performa April 2026 (skala 0–100)</p></div>
+            </div>
+            <div class="perf-chart-container" id="perf-chart">
+              <!-- Injected by JS -->
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ══════════════════════════════════════════
+           PAGE: DISTRIBUTION (LEAFLET MAP)
+      ══════════════════════════════════════════ -->
+      <section class="page" id="page-distribution">
+
+        <div class="dist-header">
+          <div>
+            <h2 class="page-title" style="font-size:15px;">Distribution Tracking</h2>
+            <p class="page-sub">Peta distribusi real-time — 18 titik distribusi aktif</p>
+          </div>
+          <div class="dist-stats">
+            <div class="dist-stat">
+              <div class="dist-stat-dot" style="background:var(--text-3);"></div>
+              Total <strong id="map-stat-total">18</strong>
+            </div>
+            <div class="dist-stat">
+              <div class="dist-stat-dot" style="background:var(--green);"></div>
+              Aktif <strong id="map-stat-active">—</strong>
+            </div>
+            <div class="dist-stat">
+              <div class="dist-stat-dot" style="background:var(--amber);"></div>
+              Peringatan <strong id="map-stat-warning">—</strong>
+            </div>
+            <div class="dist-stat">
+              <div class="dist-stat-dot" style="background:var(--red-alert);"></div>
+              Kritis <strong id="map-stat-critical">—</strong>
+            </div>
+            <div class="live-badge"><div class="live-dot"></div>Live</div>
+          </div>
+        </div>
+
+        <div class="dist-body">
+          <!-- Sidebar -->
+          <div class="map-sidebar">
+            <div class="map-sidebar-top">
+              <div class="map-sidebar-title">Filter Status</div>
+              <div class="map-filters">
+                <button class="map-filter-btn active" data-filter="all">Semua</button>
+                <button class="map-filter-btn" data-filter="active">Aktif</button>
+                <button class="map-filter-btn" data-filter="warning">Peringatan</button>
+                <button class="map-filter-btn" data-filter="critical">Kritis</button>
+              </div>
+            </div>
+            <div class="map-sidebar-list">
+              <div class="map-sidebar-list-title">Titik Distribusi</div>
+              <div id="shipment-list">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Leaflet Map -->
+          <div class="map-wrapper">
+            <div id="leaflet-map"></div>
+          </div>
+        </div>
+
+      </section>
+
+
+      <!-- ══════════════════════════════════════════
+           PAGE: REPORTS
+      ══════════════════════════════════════════ -->
+      <section class="page" id="page-reports">
+        <div class="page-scroll">
+
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Reports & Analytics</h2>
+              <p class="page-sub">Analisis distribusi bahan bakar — Q1 & Q2 2026</p>
+            </div>
+            <div class="page-actions">
+              <select class="select-field">
+                <option>April 2026</option>
+                <option>Maret 2026</option>
+                <option>Februari 2026</option>
+                <option>Januari 2026</option>
+              </select>
+              <button class="btn-ghost">Export PDF</button>
+              <button class="btn-primary">Export Excel</button>
+            </div>
+          </div>
+
+          <!-- Report Summary Cards -->
+          <div class="reports-stats-grid">
+            <div class="report-stat-card"><div class="report-stat-label">Total Distribusi Q1</div><div class="report-stat-value">8,280</div><div class="report-stat-delta up">↑ 7.4% vs Q1 2025</div></div>
+            <div class="report-stat-card"><div class="report-stat-label">Volume Pertalite</div><div class="report-stat-value">3,740</div><div class="report-stat-delta up">↑ 11.2%</div></div>
+            <div class="report-stat-card"><div class="report-stat-label">Volume Solar</div><div class="report-stat-value">2,650</div><div class="report-stat-delta up">↑ 5.8%</div></div>
+            <div class="report-stat-card"><div class="report-stat-label">Rata-rata Keterlambatan</div><div class="report-stat-value">4.2%</div><div class="report-stat-delta down">↓ 1.3% vs Q1 2025</div></div>
+          </div>
+
+          <div class="two-col">
+            <!-- Monthly Volume Chart -->
+            <div class="section-card">
+              <div class="section-header">
+                <div><h3 class="card-title">Volume Distribusi per Bulan</h3><p class="card-subtitle">Ribu kL · Jan–Apr 2026</p></div>
+                <div class="chart-legend" style="gap:12px;">
+                  <div class="legend-item"><div class="legend-line" style="background:#10D9A0;"></div>Pertalite</div>
+                  <div class="legend-item"><div class="legend-line" style="background:#4DAAFF;"></div>Pertamax</div>
+                  <div class="legend-item"><div class="legend-line" style="background:#F5A623;"></div>Solar</div>
+                </div>
+              </div>
+              <div id="reports-chart-container"></div>
+            </div>
+
+            <!-- Fuel Breakdown -->
+            <div class="section-card">
+              <div class="section-header">
+                <div><h3 class="card-title">Breakdown per Produk</h3><p class="card-subtitle">Proporsi volume Q1 2026</p></div>
+              </div>
+              <div class="breakdown-list" id="breakdown-list">
+                <!-- Injected by JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Monthly Table -->
+          <div class="section-card">
+            <div class="section-header">
+              <div><h3 class="card-title">Ringkasan Bulanan</h3><p class="card-subtitle">Volume distribusi dalam ribu kL</p></div>
+            </div>
+            <table class="monthly-table">
+              <thead>
+                <tr><th>Bulan</th><th>Pertalite</th><th>Pertamax</th><th>Solar</th><th>LPG</th><th>Total</th><th>vs Bulan Lalu</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="month-col">Januari 2026</td><td class="num-col">1,240</td><td class="num-col">620</td><td class="num-col">890</td><td class="num-col">990</td><td class="total-col">3,740</td><td class="growth-col up">↑ 6.2%</td></tr>
+                <tr><td class="month-col">Februari 2026</td><td class="num-col">1,180</td><td class="num-col">590</td><td class="num-col">840</td><td class="num-col">940</td><td class="total-col">3,550</td><td class="growth-col down">↓ 5.1%</td></tr>
+                <tr><td class="month-col">Maret 2026</td><td class="num-col">1,320</td><td class="num-col">680</td><td class="num-col">920</td><td class="num-col">1,010</td><td class="total-col">3,930</td><td class="growth-col up">↑ 10.7%</td></tr>
+                <tr><td class="month-col">April 2026 *</td><td class="num-col">820</td><td class="num-col">420</td><td class="num-col">590</td><td class="num-col">610</td><td class="total-col">2,440</td><td class="growth-col" style="color:var(--text-3);">Berjalan</td></tr>
+              </tbody>
+            </table>
+            <p style="font-size:11px; color:var(--text-3); margin-top:10px;">* Data April 2026 hingga 28 April (partial)</p>
+          </div>
+
+        </div>
+      </section>
+
+
+      <!-- ══════════════════════════════════════════
+           PAGE: SETTINGS
+      ══════════════════════════════════════════ -->
+      <section class="page" id="page-settings">
+        <div class="page-scroll">
+
+          <div class="page-header">
+            <div>
+              <h2 class="page-title">Pengaturan Sistem</h2>
+              <p class="page-sub">Kelola profil, notifikasi, dan preferensi sistem</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn-primary">Simpan Perubahan</button>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <!-- Left: Profile -->
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="settings-profile-card">
+                <div class="settings-avatar">AR</div>
+                <div class="settings-user-name">Ahmad Rizki</div>
+                <div class="settings-user-role">Regional Manager</div>
+                <div class="settings-user-email">ahmad.rizki@pertamina.com</div>
+                <div class="settings-profile-actions">
+                  <button class="btn-sm-ghost">Ubah Foto</button>
+                  <button class="btn-sm-ghost">Lihat Profil</button>
+                </div>
+              </div>
+
+              <div class="settings-form-card">
+                <div class="settings-form-title">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="5" r="3"/><path d="M2 14c0-3.31 2.69-6 6-6s6 2.69 6 6"/></svg>
+                  Informasi Akun
+                </div>
+                <div class="settings-form-grid">
+                  <div class="form-field"><label class="form-label">Nama Lengkap</label><input class="input-field" type="text" value="Ahmad Rizki"/></div>
+                  <div class="form-field"><label class="form-label">Jabatan</label><input class="input-field" type="text" value="Regional Manager"/></div>
+                  <div class="form-field full"><label class="form-label">Email</label><input class="input-field" type="email" value="ahmad.rizki@pertamina.com"/></div>
+                  <div class="form-field"><label class="form-label">Wilayah</label><select class="select-field" style="width:100%;"><option selected>Jawa & Bali</option><option>Sumatera</option><option>Kalimantan</option><option>Sulawesi</option></select></div>
+                  <div class="form-field"><label class="form-label">No. Telepon</label><input class="input-field" type="text" value="+62 812-3456-7890"/></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Settings tabs -->
+            <div class="settings-right-col">
+
+              <!-- Notifications -->
+              <div class="settings-form-card">
+                <div class="settings-form-title">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-linecap="round"><path d="M8 1C5.79 1 4 2.79 4 5v4L3 11h10l-1-2V5c0-2.21-1.79-4-4-4z"/><path d="M6.5 11c0 .83.67 1.5 1.5 1.5s1.5-.67 1.5-1.5"/></svg>
+                  Notifikasi
+                </div>
+                <div class="toggle-wrap"><div><div class="toggle-label">Stok Rendah</div><div class="toggle-sub">Kirim notifikasi saat stok &lt; 40%</div></div><label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label></div>
+                <div class="toggle-wrap"><div><div class="toggle-label">Keterlambatan Pengiriman</div><div class="toggle-sub">Alert saat pengiriman terlambat &gt; 1 jam</div></div><label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label></div>
+                <div class="toggle-wrap"><div><div class="toggle-label">Laporan Harian</div><div class="toggle-sub">Ringkasan otomatis setiap pukul 06:00</div></div><label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label></div>
+                <div class="toggle-wrap"><div><div class="toggle-label">Notifikasi Email</div><div class="toggle-sub">Terima salinan via email</div></div><label class="toggle"><input type="checkbox"/><span class="toggle-slider"></span></label></div>
+              </div>
+
+              <!-- System Preferences -->
+              <div class="settings-form-card">
+                <div class="settings-form-title">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="8" r="2.5"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2"/></svg>
+                  Preferensi Sistem
+                </div>
+                <div class="settings-form-grid">
+                  <div class="form-field"><label class="form-label">Bahasa</label><select class="select-field" style="width:100%;"><option>Bahasa Indonesia</option><option>English</option></select></div>
+                  <div class="form-field"><label class="form-label">Zona Waktu</label><select class="select-field" style="width:100%;"><option>WIB (UTC+7)</option><option>WITA (UTC+8)</option><option>WIT (UTC+9)</option></select></div>
+                  <div class="form-field"><label class="form-label">Format Tanggal</label><select class="select-field" style="width:100%;"><option>DD/MM/YYYY</option><option>MM/DD/YYYY</option><option>YYYY-MM-DD</option></select></div>
+                  <div class="form-field"><label class="form-label">Interval Refresh</label><select class="select-field" style="width:100%;"><option>5 detik</option><option>10 detik</option><option>30 detik</option><option>1 menit</option></select></div>
+                </div>
+                <div class="toggle-wrap" style="margin-top:8px;"><div><div class="toggle-label">Auto-Refresh Data</div><div class="toggle-sub">Perbarui data dashboard secara otomatis</div></div><label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label></div>
+                <div class="toggle-wrap"><div><div class="toggle-label">Mode Compact</div><div class="toggle-sub">Tampilan lebih padat untuk layar kecil</div></div><label class="toggle"><input type="checkbox"/><span class="toggle-slider"></span></label></div>
+              </div>
+
+              <!-- Security -->
+              <div class="settings-form-card">
+                <div class="settings-form-title">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linecap="round"><path d="M8 1L2 4v4c0 3.31 2.69 6 6 7 3.31-1 6-3.69 6-7V4L8 1z"/></svg>
+                  Keamanan
+                </div>
+                <div class="settings-form-grid">
+                  <div class="form-field full"><label class="form-label">Password Saat Ini</label><input class="input-field" type="password" placeholder="••••••••"/></div>
+                  <div class="form-field"><label class="form-label">Password Baru</label><input class="input-field" type="password" placeholder="••••••••"/></div>
+                  <div class="form-field"><label class="form-label">Konfirmasi Password</label><input class="input-field" type="password" placeholder="••••••••"/></div>
+                </div>
+                <div class="toggle-wrap" style="margin-top:8px;"><div><div class="toggle-label">Autentikasi 2 Faktor</div><div class="toggle-sub">Keamanan tambahan via SMS/Authenticator</div></div><label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label></div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/map.js"></script>
+<script src="js/router.js"></script>
+</body>
+</html>
